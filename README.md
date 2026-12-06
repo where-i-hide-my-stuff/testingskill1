@@ -8,14 +8,9 @@ Live site: https://where-i-hide-my-stuff.github.io/testingskill1/
 
 Drop files into `public/images/` named exactly as the placeholder label shows (for example `hero-main.jpg` or `.webp`). Until a file exists, a labelled placeholder is shown.
 
-## Themes
+## Look
 
-Two themes, switched by the button in the header (the choice is remembered in the browser):
-
-- **Sand** (default): beige background, dark brown text, brown accent.
-- **Dark**: the original black and gold.
-
-Colors live as CSS variables at the top of `src/styles.css` (`:root` for Sand, `:root[data-theme=dark]` for Dark), and the toggle logic is in `src/theme.ts`.
+A single warm theme: beige background, dark brown text and a brown accent. The colors are CSS variables on the `:root` line at the top of `src/styles.css` (`--bg`, `--fg`, `--accent`, `--muted`, `--surface`), so the whole palette can be changed in one place.
 
 ## Develop
 
