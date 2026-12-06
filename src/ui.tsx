@@ -58,8 +58,8 @@ export function Layers() {
       <div className="sticky">
         <div className="stack">
           {layers.map(([n], i) => (
-            <div key={n} className="layer" style={{ transform: `translateY(${(i - 2.5) * p * 56}px)`, opacity: i <= a ? 1 : 0.12 }}>
-              <Photo name={n} ratio="4/1" />
+            <div key={n} className="layer" style={{ transform: `translateY(${(i - 2.5) * p * 10}px)`, opacity: i <= a ? 1 : 0.25 }}>
+              <Photo name={n} ratio="auto" />
             </div>
           ))}
         </div>
