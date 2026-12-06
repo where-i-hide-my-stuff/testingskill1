@@ -18,14 +18,12 @@ npm run build      # typecheck + production build into dist/
 
 ## How it deploys
 
-- Host: GitHub Pages, served from the `gh-pages` branch (repository Settings -> Pages -> Source: **Deploy from a branch**, branch `gh-pages`, folder `/ (root)`). There is no GitHub Actions workflow.
-- Deploys are manual: build locally, then push the contents of `dist/` to `gh-pages`:
+- Host: GitHub Pages, served straight from `main` (repository Settings -> Pages -> Source: **Deploy from a branch**, branch `main`, folder `/docs`). No workflow and no `gh-pages` branch.
+- The built site lives in `docs/` and is committed. To publish a change:
 
 ```
-npm run build
-cd dist && touch .nojekyll
-git init -b gh-pages && git add -A && git commit -m "Deploy"
-git push -f <repo-url> gh-pages
+npm run build      # typechecks, then writes the site into docs/
+git add -A && git commit -m "Update site" && git push origin main
 ```
 
 - Vite `base` is `/testingskill1/` (project site, see `vite.config.ts`). If you move to a custom domain or a user site, change it to `/`.
@@ -33,8 +31,8 @@ git push -f <repo-url> gh-pages
 
 ## Rollback
 
-1. `git checkout <known-good-commit-or-tag>` (for example `v1.0.0`) and run `npm ci && npm run build`.
-2. Deploy that build to `gh-pages` with the steps above.
-3. Wait about a minute for GitHub Pages to refresh.
+1. `git revert <bad-commit-hash>` (or `git revert <hash>..HEAD` for several). Because `docs/` is committed, this restores the old site too.
+2. `git push origin main`
+3. Wait about a minute for Pages to refresh.
 
-Known-good versions are tagged (`v1.0.0`, ...).
+Known-good versions are tagged (`v1.0.0`, ...). To inspect one: `git checkout v1.0.0`.
