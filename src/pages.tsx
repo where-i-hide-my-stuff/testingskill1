@@ -73,7 +73,8 @@ export function Product() {
   const price = w.price + strapExtra(spec.strap) - strapExtra(w.spec.strap)
   return (
     <>
-      <section className="wrap page-top product">
+      <div className="wrap page-top back-row"><Link className="back" to="/collection">Back to the collection</Link></div>
+      <section className="wrap product">
         <div className="art"><WatchArt spec={spec} label={w.name} /></div>
         <div>
           <h1>{w.name}</h1>
@@ -133,6 +134,7 @@ export function BagPage() {
     <section className="wrap page-top narrow">
       <h1>Your bag</h1>
       <BagList />
+      <Link className="btn" to="/collection">Continue shopping</Link>
       <p><small>Concept project: there is no real checkout and nothing is charged.</small></p>
     </section>
   )
