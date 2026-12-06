@@ -1,13 +1,14 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { watches, straps, dials, money } from './data'
+import { watches, straps, dials, strapExtra, money, type Spec } from './data'
 import { Layers, Photo, Reveal } from './ui'
+import { WatchArt } from './watch'
 import { useBag } from './store'
 
 function Card({ w }: { w: (typeof watches)[number] }) {
   return (
     <Link to={`/watch/${w.id}`} className="card" aria-label={`${w.name}, ${money(w.price)}`}>
-      <Photo name={w.img} hover={w.hover} />
+      <div className="art"><WatchArt spec={w.spec} label={w.name} /></div>
       <h3>{w.name}</h3>
       <p>{money(w.price)}</p>
     </Link>
@@ -15,6 +16,7 @@ function Card({ w }: { w: (typeof watches)[number] }) {
 }
 
 export function Home() {
+  const [model, setModel] = useState(watches[0].id)
   return (
     <>
       <section className="hero">
@@ -31,9 +33,12 @@ export function Home() {
       </section>
       <div className="wrap intro-layers">
         <h2>What is inside.</h2>
-        <p>Scroll to take a Noir apart, layer by layer.</p>
+        <p>Pick a watch, then scroll to take it apart, layer by layer.</p>
+        <div className="models" role="group" aria-label="Choose a watch">
+          {watches.map((x) => <button key={x.id} aria-pressed={x.id === model} onClick={() => setModel(x.id)}>{x.name}</button>)}
+        </div>
       </div>
-      <Layers />
+      <Layers spec={watches.find((x) => x.id === model)!.spec} />
       <section className="wrap split">
         <Photo name="workshop-bench" ratio="16/10" />
         <div>
@@ -58,33 +63,36 @@ export function Collection() {
 export function Product() {
   const { id } = useParams()
   const w = watches.find((x) => x.id === id)
-  const [strap, setStrap] = useState(straps[0])
-  const [dial, setDial] = useState(dials[0])
+  const [pick, setPick] = useState<Partial<Spec>>({})
+  useEffect(() => setPick({}), [id])
   const add = useBag((s) => s.add)
   if (!w) return <section className="wrap page-top"><h1>Watch not found</h1><Link className="btn" to="/collection">Back to the collection</Link></section>
-  const price = w.price + strap.extra
+  const spec: Spec = { ...w.spec, ...pick }
+  const strap = straps.find((x) => x.id === spec.strap)!
+  const dial = dials.find((x) => x.id === spec.dial)!
+  const price = w.price + strapExtra(spec.strap) - strapExtra(w.spec.strap)
   return (
-    <section className="wrap page-top product">
-      <Photo name={w.img} hover={w.hover} ratio="4/5" alt={w.name} />
-      <div>
-        <h1>{w.name}</h1>
-        <p className="price">{money(price)}</p>
-        <p>{w.blurb}</p>
-        <h3>Strap: {strap.label}</h3>
-        <div className="opts">
-          {straps.map((s) => (
-            <button key={s.id} aria-pressed={s.id === strap.id} onClick={() => setStrap(s)}><Photo name={s.id} ratio="1/1" alt={s.label} /></button>
-          ))}
+    <>
+      <section className="wrap page-top product">
+        <div className="art"><WatchArt spec={spec} label={w.name} /></div>
+        <div>
+          <h1>{w.name}</h1>
+          <p className="price">{money(price)}</p>
+          <p>{w.blurb}</p>
+          <h3>Strap: {strap.label}</h3>
+          <div className="opts">
+            {straps.map((x) => <button key={x.id} className="sw" style={{ background: x.color }} aria-label={x.label} aria-pressed={x.id === strap.id} onClick={() => setPick({ ...pick, strap: x.id })} />)}
+          </div>
+          <h3>Dial: {dial.label}</h3>
+          <div className="opts">
+            {dials.map((x) => <button key={x.id} className="sw" style={{ background: x.color }} aria-label={x.label} aria-pressed={x.id === dial.id} onClick={() => setPick({ ...pick, dial: x.id })} />)}
+          </div>
+          <button className="btn" onClick={() => add({ key: `${w.id}-${strap.id}-${dial.id}`, name: w.name, variant: `${dial.label} dial, ${strap.label}`, price })}>Add to bag</button>
         </div>
-        <h3>Dial: {dial.label}</h3>
-        <div className="opts">
-          {dials.map((d) => (
-            <button key={d.id} aria-pressed={d.id === dial.id} onClick={() => setDial(d)}><Photo name={d.id} ratio="1/1" alt={d.label} /></button>
-          ))}
-        </div>
-        <button className="btn" onClick={() => add({ key: `${w.id}-${strap.id}-${dial.id}`, name: w.name, variant: `${dial.label} dial, ${strap.label}`, price })}>Add to bag</button>
-      </div>
-    </section>
+      </section>
+      <div className="wrap intro-layers"><h2>Inside this watch.</h2><p>Scroll to take it apart.</p></div>
+      <Layers spec={spec} />
+    </>
   )
 }
 
