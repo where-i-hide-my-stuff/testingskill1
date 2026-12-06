@@ -8,7 +8,7 @@ import { useBag } from './store'
 function Card({ w }: { w: (typeof watches)[number] }) {
   return (
     <Link to={`/watch/${w.id}`} className="card" aria-label={`${w.name}, ${money(w.price)}`}>
-      <div className="art"><WatchArt spec={w.spec} label={w.name} /></div>
+      <div className="art"><WatchArt spec={w.spec} label={w.name} /><div className="art-alt" aria-hidden="true"><WatchArt spec={w.spec} part="movement" /></div></div>
       <h3>{w.name}</h3>
       <p>{money(w.price)}</p>
     </Link>

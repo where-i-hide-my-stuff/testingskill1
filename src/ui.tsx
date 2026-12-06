@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { layers, type Spec } from './data'
+import { layers, layerDesc, type Spec } from './data'
 import { WatchArt } from './watch'
 
 const BASE = import.meta.env.BASE_URL
@@ -70,7 +70,7 @@ export function Layers({ spec }: { spec: Spec }) {
         <div className="cap" aria-live="polite">
           <small>{a + 1} of {layers.length}</small>
           <h3>{layers[a].title}</h3>
-          <p>{layers[a].desc}</p>
+          <p>{layerDesc(layers[a].part, spec)}</p>
         </div>
       </div>
     </section>

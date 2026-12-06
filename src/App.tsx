@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, Route, Routes, useLocation } from 'react-router-dom'
 import { BagList, BagPage, Collection, Home, Product, Story } from './pages'
 import { useBag } from './store'
+import { watches } from './data'
 
 function Intro() {
   const [gone, setGone] = useState(false)
@@ -53,6 +54,11 @@ function Drawer() {
 export default function App() {
   const { pathname } = useLocation()
   useEffect(() => { window.scrollTo(0, 0) }, [pathname])
+  useEffect(() => {
+    const w = watches.find((x) => pathname === '/watch/' + x.id)
+    const t = w ? w.name : ({ '/collection': 'Collection', '/story': 'Our story', '/bag': 'Your bag' } as Record<string, string>)[pathname]
+    document.title = t ? `${t} – AUREL` : 'AUREL – Swiss automatic watches (concept)'
+  }, [pathname])
   return (
     <>
       <Intro />

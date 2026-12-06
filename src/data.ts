@@ -44,4 +44,16 @@ export const layers: { part: Part; title: string; desc: string }[] = [
   { part: 'caseback', title: 'The caseback', desc: 'Engraved and sealed, so the watch stays tight against dust and water.' }
 ]
 
+// Layer descriptions that depend on the model.
+export function layerDesc(part: Part, spec: Spec): string {
+  const base = layers.find((l) => l.part === part)!.desc
+  if (part === 'dial' && spec.chrono) return 'Three subdials track elapsed time, each one printed and tested separately.'
+  if (part === 'dial' && spec.moon) return 'A hand-painted moon turns beneath the dial, one day at a time.'
+  if (part === 'dial' && spec.diver) return 'A ticked ring is printed on the dial so it can be read in dim light.'
+  if (part === 'movement' && spec.chrono) return 'Over 250 parts, including the chronograph that starts, stops and resets the subdials.'
+  if (part === 'movement' && spec.moon) return 'Over 230 parts, including the gears that move the moon one day at a time.'
+  if (part === 'case' && spec.diver) return 'Steel, sealed against water to 50 metres, then polished and brushed in alternating bands.'
+  return base
+}
+
 export const money = (n: number) => '$' + n.toLocaleString('en-US')
