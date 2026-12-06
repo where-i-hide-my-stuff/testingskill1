@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, Route, Routes, useLocation } from 'react-router-dom'
 import { BagList, BagPage, Collection, Home, Product, Story } from './pages'
 import { useBag } from './store'
+import { useTheme } from './theme'
 
 function Intro() {
   const [gone, setGone] = useState(false)
@@ -12,6 +13,7 @@ function Intro() {
 function Nav() {
   const [menu, setMenu] = useState(false)
   const { items, toggle } = useBag()
+  const { theme, toggle: toggleTheme } = useTheme()
   const count = items.reduce((n, i) => n + i.qty, 0)
   const close = () => setMenu(false)
   useEffect(() => {
@@ -24,7 +26,12 @@ function Nav() {
       <header className="nav">
         <button className="link" aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? 'Close' : 'Menu'}</button>
         <Link to="/" className="logo" onClick={close}>AUREL</Link>
-        <button className="link" onClick={() => toggle(true)}>Bag ({count})</button>
+        <div className="nav-right">
+          <button className="link theme-btn" onClick={toggleTheme} aria-label={theme === 'sand' ? 'Switch to dark theme' : 'Switch to sand theme'}>
+            {theme === 'sand' ? 'Dark' : 'Sand'}
+          </button>
+          <button className="link" onClick={() => toggle(true)}>Bag ({count})</button>
+        </div>
       </header>
       <nav className={'menu' + (menu ? ' open' : '')} aria-hidden={!menu}>
         {[['/', 'Home'], ['/collection', 'Collection'], ['/story', 'Our story'], ['/bag', 'Bag']].map(([to, l]) => (
@@ -52,7 +59,7 @@ function Drawer() {
 
 export default function App() {
   const { pathname } = useLocation()
-  useEffect(() => window.scrollTo(0, 0), [pathname])
+  useEffect(() => { window.scrollTo(0, 0) }, [pathname])
   return (
     <>
       <Intro />
