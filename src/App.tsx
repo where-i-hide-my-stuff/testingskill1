@@ -46,6 +46,7 @@ function Drawer() {
         <h2>Your bag</h2>
         <BagList />
         <Link className="btn" to="/bag" onClick={() => toggle(false)}>View bag</Link>
+        <p><Link className="back" to="/collection" onClick={() => toggle(false)}>Continue shopping</Link></p>
       </aside>
     </>
   )
