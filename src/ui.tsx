@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { layers } from './data'
+import { layers, type Spec } from './data'
+import { WatchArt } from './watch'
 
 const BASE = import.meta.env.BASE_URL
 const EXTS = ['jpg', 'webp']
@@ -39,8 +40,8 @@ export function Reveal({ children }: { children: ReactNode }) {
   return <div ref={ref} className="reveal">{children}</div>
 }
 
-// Scrolling pulls the watch apart, one part at a time.
-export function Layers() {
+// Scrolling pulls the watch apart, one part at a time (a tilted 3D stack of the drawn layers).
+export function Layers({ spec }: { spec: Spec }) {
   const ref = useRef<HTMLElement>(null)
   const [p, setP] = useState(0)
   useEffect(() => {
@@ -53,20 +54,23 @@ export function Layers() {
     return () => window.removeEventListener('scroll', f)
   }, [])
   const a = Math.min(layers.length - 1, Math.floor(p * layers.length))
+  const gap = 14 + p * 66
   return (
     <section ref={ref} className="layers" aria-label="Inside the watch">
       <div className="sticky">
-        <div className="stack">
-          {layers.map(([n], i) => (
-            <div key={n} className="layer" style={{ transform: `translateY(${(i - 2.5) * p * 10}px)`, opacity: i <= a ? 1 : 0.25 }}>
-              <Photo name={n} ratio="auto" />
-            </div>
-          ))}
+        <div className="stage">
+          <div className="deck">
+            {layers.map((l, i) => (
+              <div key={l.part} className={'lay' + (i === a ? ' on' : '')} style={{ transform: `translateZ(${(2.5 - i) * gap}px)`, opacity: i <= a ? 1 : 0.3 }}>
+                <WatchArt spec={spec} part={l.part} />
+              </div>
+            ))}
+          </div>
         </div>
         <div className="cap" aria-live="polite">
           <small>{a + 1} of {layers.length}</small>
-          <h3>{layers[a][1]}</h3>
-          <p>{layers[a][2]}</p>
+          <h3>{layers[a].title}</h3>
+          <p>{layers[a].desc}</p>
         </div>
       </div>
     </section>
