@@ -4,9 +4,16 @@ A fictional Swiss watchmaker. Built with React, TypeScript and Vite. Concept pro
 
 Live site: https://where-i-hide-my-stuff.github.io/testingskill1/
 
-## Photos
+## Images
 
-Drop files into `app/public/images/` named exactly as the placeholder label shows (for example `hero-main.jpg` or `.webp`). Until a file exists, a labelled placeholder is shown.
+Files live in `app/public/images/` and are looked up by name, as `.jpg` or `.webp`. Until a file exists, a labelled placeholder is shown.
+
+- `hero-main`, `workshop-bench`, `mountains-dusk`, `movement-gears`: home and story pages.
+- `watch-<id>` and `watch-<id>-angle` (ids: noir, ivory, chrono, alpine, forest, moon, diver): the "In the studio" gallery on each product page.
+- `dial-black|ivory|blue|green` and `strap-black|brown|steel`: the swatch buttons on product pages.
+- `layer-1-crystal` ... `layer-6-caseback`: the "Six parts, one promise" strip on the story page.
+
+Favicon files (`favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`) and the social preview (`og-image.jpg`, 1200x630) are in `app/public/`. The social preview tags are in `app/index.html`.
 
 ## Look
 

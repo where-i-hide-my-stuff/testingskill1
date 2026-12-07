@@ -1,9 +1,14 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { watches, straps, dials, strapExtra, money, type Spec } from './data'
+import { watches, straps, dials, layers, strapExtra, money, type Spec } from './data'
 import { Layers, Photo, Reveal } from './ui'
 import { WatchArt } from './watch'
 import { useBag } from './store'
+
+const BASE = import.meta.env.BASE_URL
+// Photo of each dial colour (file names differ from the dial ids for navy and forest).
+const DIAL_PHOTO = { black: 'dial-black', ivory: 'dial-ivory', navy: 'dial-blue', forest: 'dial-green' } as const
+const photoBg = (name: string, fallback: string) => ({ backgroundColor: fallback, backgroundImage: `url(${BASE}images/${name}.jpg)`, backgroundSize: 'cover', backgroundPosition: 'center' })
 
 function Card({ w }: { w: (typeof watches)[number] }) {
   return (
@@ -82,14 +87,24 @@ export function Product() {
           <p>{w.blurb}</p>
           <h3>Strap: {strap.label}</h3>
           <div className="opts">
-            {straps.map((x) => <button key={x.id} className="sw" style={{ background: x.color }} aria-label={x.label} aria-pressed={x.id === strap.id} onClick={() => setPick({ ...pick, strap: x.id })} />)}
+            {straps.map((x) => <button key={x.id} className="sw" style={photoBg(`strap-${x.id}`, x.color)} aria-label={x.label} aria-pressed={x.id === strap.id} onClick={() => setPick({ ...pick, strap: x.id })} />)}
           </div>
           <h3>Dial: {dial.label}</h3>
           <div className="opts">
-            {dials.map((x) => <button key={x.id} className="sw" style={{ background: x.color }} aria-label={x.label} aria-pressed={x.id === dial.id} onClick={() => setPick({ ...pick, dial: x.id })} />)}
+            {dials.map((x) => <button key={x.id} className="sw" style={photoBg(DIAL_PHOTO[x.id], x.color)} aria-label={x.label} aria-pressed={x.id === dial.id} onClick={() => setPick({ ...pick, dial: x.id })} />)}
           </div>
           <button className="btn" onClick={() => add({ key: `${w.id}-${strap.id}-${dial.id}`, name: w.name, variant: `${dial.label} dial, ${strap.label}`, price })}>Add to bag</button>
         </div>
+      </section>
+      <section className="wrap gallery" aria-label={`${w.name} studio photos`}>
+        <Reveal>
+          <h2>In the studio.</h2>
+          <div className="gallery-grid">
+            <Photo name={`watch-${w.id}`} ratio="1/1" alt={`${w.name}, front view`} />
+            <Photo name={`watch-${w.id}-angle`} ratio="1/1" alt={`${w.name}, angled view`} />
+          </div>
+          <small>Shown in the standard configuration.</small>
+        </Reveal>
       </section>
       <div className="wrap intro-layers"><h2>Inside this watch.</h2><p>Scroll to take it apart.</p></div>
       <Layers spec={spec} />
@@ -106,6 +121,19 @@ export function Story() {
       </section>
       <section className="wrap split"><Photo name="mountains-dusk" ratio="16/10" /><div><h2>Born in the Alps</h2><p>Our workshop sits above a still lake. The cold, clean air is good for fine mechanics, and the view is good for patience.</p></div></section>
       <section className="wrap split flip"><div><h2>Two hundred parts</h2><p>Each movement is assembled under a loupe, one gear at a time, then regulated for a week before it is cased.</p></div><Photo name="movement-gears" ratio="3/2" /></section>
+      <section className="wrap">
+        <Reveal>
+          <h2>Six parts, one promise.</h2>
+          <div className="parts">
+            {layers.map((l, i) => (
+              <figure key={l.part}>
+                <Photo name={`layer-${i + 1}-${l.part}`} ratio="5/2" alt={l.title} />
+                <figcaption><h3>{l.title}</h3><p>{l.desc}</p></figcaption>
+              </figure>
+            ))}
+          </div>
+        </Reveal>
+      </section>
     </>
   )
 }
