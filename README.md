@@ -45,6 +45,11 @@ git add -A && git commit -m "Update site" && git push origin main
 - Vite `base` is `/testingskill1/` (project site, see `vite.config.ts`). If you move to a custom domain or a user site, change it to `/`.
 - Routing uses `HashRouter` (URLs look like `/#/collection`), so deep links and refresh work on GitHub Pages without a 404 workaround.
 
+## Planning
+
+- [planning/CHECKLIST.md](planning/CHECKLIST.md): the merged launch, legal, accessibility and security checklist, with the current status of every item.
+- [planning/PLAN.md](planning/PLAN.md): the phased plan for finishing the project, with what to do, what it closes and who does it.
+
 ## Rollback
 
 1. `git revert <bad-commit-hash>` (or `git revert <hash>..HEAD` for several). Because the built site is committed in the repo root, this restores the old site too.
